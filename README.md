@@ -66,3 +66,10 @@ This build is unaudited. The example publishers share a local node and provide s
 ## Included third-party sources
 
 The minimal Solidity dependencies are vendored for reproducibility. OpenZeppelin sources were checked against the `@openzeppelin/contracts` 5.6.1 package. The invariant helper is from Forge Standard Library v1.11.0. Their license notices are in [lib/openzeppelin/LICENSE](lib/openzeppelin/LICENSE) and [lib/forge-std/LICENSE-MIT](lib/forge-std/LICENSE-MIT).
+
+## Related repositories
+
+- [Gringotts_miner](https://github.com/BlackCubeLabs/Gringotts_miner) — public forecast miner
+- [Gringotts_validator](https://github.com/BlackCubeLabs/Gringotts_validator) — public scoring service
+- Private desk: borrow stops at 80% LTV; health uses an 85% liquidation threshold
+
