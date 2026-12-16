@@ -1,0 +1,16 @@
+[profile.default]
+src = "src"
+test = "test"
+libs = ["lib"]
+solc = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 500
+remappings = ["@openzeppelin/contracts/=lib/openzeppelin/"]
+auto_detect_remappings = false
+[profile.default.fuzz]
+runs = 512
+[profile.default.invariant]
+runs = 128
+depth = 64
+fail_on_revert = true
