@@ -100,18 +100,18 @@ class Market:
         self.write(borrower, self.pool, "depositCollateral(uint256)", 1_000 * TAO, value=1_000 * TAO)
         self.write(borrower, self.pool, "borrow(uint256)", 60_000 * USD)
         hf = self.read("getHealthFactor(address)", borrower)
-        check(1_374_900_000_000_000_000 <= hf <= 1_375_000_000_000_000_000, "Health factor mismatch")
+        check(2_124_900_000_000_000_000 <= hf <= 2_125_100_000_000_000_000, "Health factor mismatch")
         print("PASS  100,000 mUSDC supplied, 1,000 TAO deposited, 60,000 mUSDC borrowed")
 
     def close(self):
         lender, borrower, liquidator = self.accounts[4:7]
-        self.price(90)
+        self.price(60)
         check(self.read("getHealthFactor(address)", borrower) < TAO, "Missing crash signal")
         self.write(liquidator, self.pool, "liquidate(address,uint256)", borrower, 10_000 * USD)
-        check(self.read("collateralOf(address)", borrower) == 880 * TAO, "Wrong liquidation amount")
-        print("PASS  $90 stress price, 10,000 mUSDC liquidated for 120 TAO")
+        check(self.read("collateralOf(address)", borrower) == 820 * TAO, "Wrong liquidation amount")
+        print("PASS  $60 stress price, 10,000 mUSDC liquidated for 180 TAO")
         self.write(borrower, self.pool, "repay(uint256)", ALL)
-        self.write(borrower, self.pool, "withdrawCollateral(uint256)", 880 * TAO)
+        self.write(borrower, self.pool, "withdrawCollateral(uint256)", 820 * TAO)
         assets = self.read("supplyOf(address)", lender)
         self.write(lender, self.pool, "withdraw(uint256,address)", assets, lender)
         for metric in ("totalCollateral", "totalDebtAssets", "totalSupplyAssets", "totalSupplyShares", "totalDebtShares"):
